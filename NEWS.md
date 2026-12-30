@@ -1,3 +1,14 @@
+# Bayesrel (development version)
+
+## Bug fixes
+
+* `summary()` of a `strel()` result again says when the if-item-dropped statistics of frequentist
+  omega come from a principal factor analysis, because the confirmatory factor analysis could not
+  be used. The note had stopped printing.
+
+* Printing a result with an `NA` interval, from `omegasCFA()` or `strel()`, no longer warns
+  "NAs introduced by coercion".
+
 # Bayesrel 0.8.0
 
 ## Bug fixes
