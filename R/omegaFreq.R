@@ -55,10 +55,10 @@ omegaFreqData <- function(
         om_obj <- numeric(n.boot)
         for (i in 1:n.boot){
           boot_data <- MASS::mvrnorm(n, colMeans(data, na.rm = TRUE), cc)
-          fit <- fitmodel(mod, boot_data)
+          boot_fit <- suppressMessages(fitmodel(mod, boot_data))
           callback()
-          if (!is.null(fit)) {
-            params <- lavaan::parameterestimates(fit, level = interval)
+          if (!is.null(boot_fit)) {
+            params <- lavaan::parameterestimates(boot_fit, level = interval)
             om_obj[i] <- params$est[params$lhs == "omega"]
           } else {
             om_obj[i] <- NA
@@ -80,13 +80,13 @@ omegaFreqData <- function(
         for (i in 1:n.boot){
           boot_data <- as.matrix(data[sample.int(n, size = n, replace = TRUE), ])
           if (pairwise) {
-            fit <- fitmodelMis(mod, boot_data)
+            boot_fit <- suppressMessages(fitmodelMis(mod, boot_data))
           } else {
-            fit <- fitmodel(mod, boot_data)
+            boot_fit <- suppressMessages(fitmodel(mod, boot_data))
           }
           callback()
-          if (!is.null(fit)) {
-            params <- lavaan::parameterestimates(fit, level = interval)
+          if (!is.null(boot_fit)) {
+            params <- lavaan::parameterestimates(boot_fit, level = interval)
             om_obj[i] <- params$est[params$lhs=="omega"]
           } else {
             om_obj[i] <- NA

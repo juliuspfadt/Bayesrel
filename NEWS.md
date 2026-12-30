@@ -9,6 +9,11 @@
 * Printing a result with an `NA` interval, from `omegasCFA()` or `strel()`, no longer warns
   "NAs introduced by coercion".
 
+* With `omega.int.analytic = FALSE`, the factor model and fit measures that `strel()` returns
+  for frequentist omega are now those of the data. Previously they came from the last bootstrap
+  sample, and `strel()` stopped with an error when that sample could not be fitted. Point
+  estimates and intervals are not affected.
+
 # Bayesrel 0.8.0
 
 ## Bug fixes
