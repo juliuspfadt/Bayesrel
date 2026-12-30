@@ -14,6 +14,18 @@
   sample, and `strel()` stopped with an error when that sample could not be fitted. Point
   estimates and intervals are not affected.
 
+* Frequentist omega no longer falls back to principal factor analysis because of rows without
+  any value, which are now removed before the factor model is fitted. A single empty row used to
+  switch the estimate to principal factor analysis.
+
+* The same holds for observed variances that are very large or very different in size, with a
+  version of `lavaan` that rescales such data (0.7-4 does). Older versions can return a wrong
+  solution for them, so there the fallback remains, as it does when an item's variance is 0.001
+  or smaller.
+
+* For data affected by the two points above, estimates or intervals can differ from version
+  0.8.0.
+
 # Bayesrel 0.8.0
 
 ## Bug fixes
